@@ -7,19 +7,12 @@ and get a new copier file with fields matched by name and type.
 
 ## Why it exists
 
-The closest existing competitor in this space, **Simple Object Copy**
-(32,992 downloads, PAID, JetBrains Marketplace id 18151), has real,
-verbatim user complaints:
-
-- `java.lang.NullPointerException: Cannot invoke "com.intellij.psi.PsiMethod.getProject()" because "psiMethod" is null` — a real crash, with stack trace, from a real user.
-- *"不支持kotlin。。。"* — "Doesn't support Kotlin..."
-- *"直接报错不能用，真是xswl，就这还收费"* — "Straight up errors, unusable, and this still costs money"
-- Abandoned since 2022-05 (no release in 4+ years), no bugtracker link on the listing.
-
-62% of its reviews are ≤3 stars. The positive reviews confirm the core
-function is genuinely wanted (one user describes saving a full day of
-work migrating off a hand-rolled `beancopy` utility) — the complaints
-are about *how* it's built, not *whether* the feature is useful.
+Copying one object into another (a DTO into an entity, an API model into a
+domain class) is usually a hand-written method that drifts as fields are
+added, or a reflection utility whose mismatches show up only at runtime.
+It also has to work for Kotlin, not only Java. This plugin generates a
+real copy method between two Java or Kotlin classes, with fields matched
+by name, as code you can read and compile.
 
 ## Why built this way
 
@@ -51,9 +44,8 @@ are about *how* it's built, not *whether* the feature is useful.
 - **Generated language always matches the target class's language.**
   A Java target gets a Java copier; a Kotlin target gets a Kotlin
   extension function. Handing a pure-Java project a `.kt` file it has
-  no toolchain configured for would repeat the same "doesn't build"
-  complaint this plugin exists to fix.
-- **Beyond feature parity with the competitor:**
+  no toolchain configured for would hand it a file that doesn't build.
+- **Beyond plain field copying:**
   - Java 17+ `record` targets (canonical constructor, detected via the
     same generic "constructor with the most parameters" logic used for
     Kotlin `data class` — no record-specific code needed).
